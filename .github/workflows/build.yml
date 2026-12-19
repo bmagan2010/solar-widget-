@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q *.zip
+      - run: unzip -q *.zip && printf 'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2g\n' > SolarWidget/gradle.properties
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
